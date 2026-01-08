@@ -1,0 +1,21 @@
+services:
+  asp_net_db:
+    image: "postgres:17-alpine"
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U app" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    #    build:
+    #      dockerfile: ./pgx_ulid/Dockerfile
+    container_name: "asp_net_db"
+    ports:
+      - "5432:5432"
+    restart: always
+    environment:
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD}
+      POSTGRES_USER: ${DATABASE_USER}
+#    volumes:
+#      - ./docker-entrypoint-initdb.d:/docker-entrypoint-initdb.d
+volumes:
+  app:
